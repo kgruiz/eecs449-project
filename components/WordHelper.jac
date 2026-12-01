@@ -1,7 +1,7 @@
 """Suggests the next target-language word when the learner seems stuck.
 Struggling means the learner's in-progress sentence (interim speech or typing)
 has not changed for PAUSE_MS. If the draft asks how to say a word ("how do I
-say bread", "come si dice bread"), that answer is shown above the next word.
+say bread", "come si dice bread"), the hint card includes the translation.
 Drafts and hints never enter the transcript."""
 import from "lucide-react" { Lightbulb }
 import from ..core.models { WordHint }
@@ -55,14 +55,15 @@ def:pub WordHelper(sessionId: str, draft: str, learnerSpeaking: bool) -> JsxElem
     }
     # Hints appear above one slim bar so the transcript keeps most of the screen.
     <section className="word-helper" aria-label="Word suggestions">
-        {hint is not None and hint.lookup and <p className="word-hint word-hint-lookup" role="status">
-            <span className="word-hint-meaning">{"“" + hint.lookup.asked + "”"}</span>
-            <span className="word-hint-word">{hint.lookup.word}</span>
-        </p>}
-        {hint is not None and <p className="word-hint" role="status">
-            <span className="word-hint-word">{hint.word}</span>
-            <span className="word-hint-meaning">{hint.meaning}</span>
-        </p>}
+        <p className="word-helper-tip"><Lightbulb size={16} aria-hidden="true"/>Missing a word? Ask “How do I say …?” while you speak.</p>
+        {hint is not None and <div className="word-hint" role="status">
+            <strong className="word-hint-label">Pip suggests</strong>
+            <span className="word-hint-word">{hint.lookup.word if hint.lookup else hint.word}</span>
+            <span className="word-hint-meaning">{hint.lookup.asked if hint.lookup else hint.meaning}</span>
+            {hint.example and <em className="word-hint-example">{hint.example}</em>}
+            {hint.lookup and hint.lookup.word.strip().lower() != hint.word.strip().lower() and
+                <span className="word-hint-next">Next word: <strong>{hint.word}</strong>{" · " + hint.meaning}</span>}
+        </div>}
         <div className="word-helper-bar">
             <button type="button" className="word-helper-ask" disabled={loading} onClick={requestHint}>
                 <Lightbulb size={16} strokeWidth={1.9} aria-hidden="true"/>{"Finding a word…" if loading else "Suggest a word"}

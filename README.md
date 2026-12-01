@@ -314,7 +314,8 @@ available and are labeled Earlier conversation. Lists use pages of 20 records.
 
 Opening a conversation shows three sections:
 
-- **Overview:** its summary and what went well.
+- **Overview:** the summary, strengths, and suggested changes to your wording.
+  Select **Practice this phrase** beneath a suggestion to open its exercise.
 - **Transcript:** saved turns, on-demand translations, and text download.
 - **Practice:** evidence-based phrasing improvements and short practice tasks.
 

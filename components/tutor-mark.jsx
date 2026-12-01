@@ -20,11 +20,12 @@ export function TutorMark({ original, suggestion, kind = "correction" }) {
 	return (
 		<span className={`tutor-mark is-${kind === "improvement" ? "improvement" : "correction"}`}>
 			<span className="tutor-mark-original">
-				<span className="sr-only">You said: </span>
+				<span className="tutor-mark-label">You said</span>
 				{struck.map((word, index) => <Word key={index} word={word} Mark="del" />)}
 			</span>
 			<span className="tutor-mark-fix">
-				<span className="sr-only">Try: </span>
+				<span className="tutor-mark-label">Pip suggests</span>
+				<span className="tutor-mark-arrow" aria-hidden="true">→ </span>
 				{written.map((word, index) => <Word key={index} word={word} Mark="ins" />)}
 			</span>
 		</span>

@@ -19,7 +19,7 @@ def conversation_date(value: str) -> str {
 # onSelect reports the open conversation ("" for the list) so the page address can follow.
 def:pub Conversations(initialSessionId: str, onTalk: Callable[[], None], active: bool, onSelect: Callable[[str], None]) -> JsxElement {
     has items: list[HistoryItem] = [], selected: SessionView | None = None,
-        section: str = "overview", loading: bool = True, opening: bool = False,
+        section: str = "overview", practiceIndex: int = 0, loading: bool = True, opening: bool = False,
         error: str = "", more: bool = False, page: int = 0, requestedId: str = initialSessionId;
     has requestRef: Ref[int] = Ref(0);
     async def loadPage(nextPage: int) -> None {
@@ -49,6 +49,10 @@ def:pub Conversations(initialSessionId: str, onTalk: Callable[[], None], active:
 
             if request == requestRef.current { opening = False; }
         }
+    }
+    def openPractice(index: int) -> None {
+        practiceIndex = index;
+        section = "practice";
     }
     def back() -> None {
         requestRef.current = (requestRef.current or 0) + 1;
@@ -80,9 +84,9 @@ def:pub Conversations(initialSessionId: str, onTalk: Callable[[], None], active:
         </div>}
         {selected is not None and not opening and <div className="history-detail">
             <nav className="detail-tabs" aria-label="Conversation sections">
-                {[<button key={value} className={"detail-tab " + ("is-selected" if section == value else "")} aria-pressed={section == value} onClick={lambda { section = value; }}>{"Practice suggestions" if value == "practice" else value.capitalize()}</button> for value in ["overview", "transcript", "practice"]]}
+                {[<button key={value} className={"detail-tab " + ("is-selected" if section == value else "")} aria-pressed={section == value} onClick={lambda { practiceIndex = 0; section = value; }}>{"Practice suggestions" if value == "practice" else value.capitalize()}</button> for value in ["overview", "transcript", "practice"]]}
             </nav>
-            <div hidden={section == "transcript"}><CoachingPanel key={selected.id} session={selected} section={section}/></div>
+            <div hidden={section == "transcript"}><CoachingPanel key={selected.id} session={selected} section={section} practiceIndex={practiceIndex} onPractice={openPractice}/></div>
             <div hidden={section != "transcript"} className="card history-transcript">
                 <div className="section-heading"><h2>Transcript</h2><TranscriptDownload key={selected.id} session={selected}/></div>
                 {len(selected.turns) == 0 and <p className="muted">No turns were recorded in this conversation.</p>}

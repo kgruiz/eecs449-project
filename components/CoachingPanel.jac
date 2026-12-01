@@ -4,7 +4,7 @@ import from "./practice-exercises.jsx" { PracticeExercises }
 import from "./tutor-mark.jsx" { TutorMark }
 import from ..endpoints { conversation_feedback, check_practice_answer }
 
-def:pub CoachingPanel(session: SessionView, section: str = "overview") -> JsxElement {
+def:pub CoachingPanel(session: SessionView, section: str, practiceIndex: int, onPractice: Callable[[int], None]) -> JsxElement {
     has current: SessionView = session, busy: bool = False, error: str = "";
     async def load() -> None {
         busy = True; error = "";
@@ -32,12 +32,13 @@ def:pub CoachingPanel(session: SessionView, section: str = "overview") -> JsxEle
                     <p className="recap-mark-title">{priority.title}</p>
                     <TutorMark original={priority.quote} suggestion={priority.suggestion} kind={priority.kind}/>
                     <p className="recap-mark-why">{priority.explanation}</p>
+                    <button type="button" className="button button-primary recap-practice" onClick={lambda { onPractice(index); }}>Practice this phrase <span aria-hidden="true">→</span></button>
                 </li> for (index, priority) in enumerate(current.coaching.priorities)]}</ol></div>}
                 {len(current.coaching.strengths) > 0 and <div className="recap-block"><h3>What went well</h3><ul className="recap-strengths">{[<li key={strength}>{strength}</li> for strength in current.coaching.strengths]}</ul></div>}
                 </div>
                 <div hidden={section != "practice"}>
                 {len(current.coaching.priorities) == 0 and <p>No specific corrections were identified in this transcript.</p>}
-                {section == "practice" and len(current.coaching.priorities) > 0 and <PracticeExercises priorities={current.coaching.priorities} language={session.target_language} onCheck={checkAnswer} compareWords={changedWords}/>}
+                {section == "practice" and len(current.coaching.priorities) > 0 and <PracticeExercises initialIndex={practiceIndex} priorities={current.coaching.priorities} language={session.target_language} onCheck={checkAnswer} compareWords={changedWords}/>}
                 </div>
             </div>}
         </div>

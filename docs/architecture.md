@@ -141,8 +141,9 @@ native-language meaning) and increments `model_requests`. When the draft
 contains an aside asking how to say something, in the native or target
 language ("how do I say bread", "come si dice bread"), the same call also
 fills `WordHint.lookup` (`WordLookup`: the asked item and its target-language
-word), which the helper shows above the next word. The model, not the client
-regex, decides whether a draft is such an aside. Drafts and hints
+word). The hint card includes a short usage example from the same request
+and shows a separate next word only when it differs from the lookup. The
+model determines whether the draft contains a lookup. Drafts and hints
 are never saved as transcript turns. A hint that arrives after the learner
 keeps going is discarded.
 
