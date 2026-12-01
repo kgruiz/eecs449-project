@@ -751,13 +751,11 @@ html[data-scroll-bounce] body {
 	font-size: 13px;
 	color: #4d5a47;
 }
-.word-hint-lookup {
-	background: var(--pip-surface);
-	border: 2px solid var(--pip-lime);
-}
-.word-hint-lookup .word-hint-meaning {
-	color: var(--pip-muted);
-}
+.word-helper-tip { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--pip-muted); font-size: 13px; }
+.word-helper-tip svg { flex: none; color: #9a7810; }
+.word-hint-label, .word-hint-next { flex-basis: 100%; font-size: 13px; }
+.word-hint-example { border-inline-start: 2px solid #c2d36f; padding-inline-start: 10px; overflow-wrap: anywhere; }
+.word-hint { row-gap: 3px; }
 
 .word-helper-error {
 	margin: 0;

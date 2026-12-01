@@ -29,9 +29,11 @@ sem WordLookup.word = "How to say that word or phrase in the target language, as
 obj WordHint {
     has word: str, meaning: str;
     has lookup: WordLookup | None = None;
+    has example: str = "";
 }
 sem WordHint.word = "One word in the target language (a short fixed phrase only if one word cannot stand alone) that naturally continues the learner's sentence.";
 sem WordHint.meaning = "A gloss of that word in the learner's native language, at most a few words.";
+sem WordHint.example = "One short natural sentence in the target language showing how to use the suggested word in this context. Continue the learner's intended phrase when possible. If there is a lookup, use its translated word in the example and omit the lookup question. Return only the example sentence.";
 sem WordHint.lookup = "Set only when partial_sentence contains the learner asking how to say a specific word or phrase, in either their native or the target language (for example 'how do I say bread' or 'come si dice bread'). Otherwise null.";
 obj PracticePriority {
     has turn_id: str, quote: str, suggestion: str, explanation: str, practice: str;
