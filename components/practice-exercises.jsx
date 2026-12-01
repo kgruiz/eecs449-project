@@ -10,12 +10,13 @@ import { useEffect, useId, useRef, useState } from "react";
 import { resolveLanguage } from "./language-options.js";
 
 export function PracticeExercises({
+	initialIndex = 0,
 	priorities,
 	language,
 	onCheck,
 	compareWords,
 }) {
-	const [index, setIndex] = useState(0);
+	const [index, setIndex] = useState(initialIndex);
 	const [done, setDone] = useState(false);
 
 	if (done) {
